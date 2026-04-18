@@ -1,0 +1,9 @@
+services:
+  menuconfig_builder:
+    image: menuconfig_builder:ubuntu
+    container_name: menuconfig_builder
+    build: ./
+    command: sh -c "make -j$(nproc)"
+    volumes:
+      - ../linux-7.0:/kernel
+
